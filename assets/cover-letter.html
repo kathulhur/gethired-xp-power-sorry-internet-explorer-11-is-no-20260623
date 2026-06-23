@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cover Letter</title>
+<style>
+/* Print-optimized cover-letter styling.
+ *
+ * A cover letter is prose, not a parsed data document, so this leans more
+ * "letter on a page" than the resume: roomier line height, serif body, a clear
+ * salutation and signature. Still single column, standard fonts, selectable
+ * text. The GAPS HTML comment is stripped before rendering (see core/render.js)
+ * so it can never reach this output.
+ */
+
+@page {
+  size: Letter;
+  margin: 1in 1.1in;
+}
+
+:root {
+  --ink: #1a1a1a;
+  --muted: #555;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 11.5pt;
+}
+
+body {
+  margin: 0;
+  color: var(--ink);
+  font-family: "Georgia", "Times New Roman", "Liberation Serif", serif;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+
+p {
+  margin: 0 0 0.85rem;
+  orphans: 3;
+  widows: 3;
+}
+
+/* Salutation ("Dear …") is the first paragraph. */
+p:first-of-type {
+  margin-bottom: 1rem;
+}
+
+a {
+  color: var(--ink);
+}
+
+strong {
+  font-weight: 700;
+}
+
+em {
+  font-style: italic;
+}
+
+</style>
+</head>
+<body>
+<p>Dear XP Power Engineering Services Group,</p>
+<p>I&#39;m applying for the Software Engineer role building the internal tools and
+systems that keep your operations running at speed. That&#39;s the work I most enjoy:
+at DOST-ASTI I spent two years building internal Python services and turning
+messy operational workflows into things ops teams actually use, shipping
+iteratively with frequent feedback. The mix you describe — Python backends,
+React interfaces, databases, Docker, and automated validation — maps directly to
+what I do.</p>
+<p>A few concrete reasons I think I&#39;d fit. On the backend, I built and maintained
+internal platform services in Python and designed the databases behind them,
+including query optimization through root-cause analysis and integrating RDS and
+Redis. On testing, I&#39;m comfortable owning quality: I took unit-test coverage from
+0 to roughly 90% and ran automated smoke and load testing with Grafana K6 —
+experience I&#39;d bring to your automated test and validation scripts. And on
+deployment, I built containerized (Docker) applications and an automated build
+pipeline (S3 → CodeBuild → ECR, provisioned with CloudFormation) for fast,
+repeatable releases.</p>
+<p>On the front end and cross-functional side, I build React/TypeScript dashboards
+for non-engineering users — for example a map-based grid-status dashboard for
+Kuryente Watch — and I&#39;m used to working with people from very different
+backgrounds, translating between technical and operational needs. I&#39;m also
+genuinely technology-agnostic and quick to pick up new tools, so the parts of
+your stack I haven&#39;t shipped with yet are things I&#39;m confident I can ramp on
+fast.</p>
+<p>I&#39;d welcome the chance to talk about how I can help XP Power&#39;s ESG team build and
+maintain the internal systems your operations depend on. Thank you for your
+consideration.</p>
+<p>Sincerely,
+Joseph Karl Crisostomo
+<a href="mailto:joseph.dev.ph@gmail.com">joseph.dev.ph@gmail.com</a> · +63 960 4431 908</p>
+
+</body>
+</html>

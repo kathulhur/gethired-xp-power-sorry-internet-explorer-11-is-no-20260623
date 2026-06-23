@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Resume</title>
+<style>
+/* Print-optimized, ATS-friendly resume styling.
+ *
+ * Constraints (see .claude/CLAUDE.md): single column, no tables, no images, no
+ * multi-column layout, standard fonts, selectable text. This stylesheet only
+ * affects the PDF/HTML rendering — the Markdown source stays the source of truth.
+ */
+
+@page {
+  size: Letter;
+  margin: 0.6in 0.7in;
+}
+
+:root {
+  --ink: #1a1a1a;
+  --muted: #555;
+  --rule: #cfcfcf;
+  --accent: #1a1a1a;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  /* 11pt base for a dense-but-readable single page. */
+  font-size: 11pt;
+}
+
+body {
+  margin: 0;
+  color: var(--ink);
+  font-family: "Helvetica Neue", Helvetica, Arial, "Liberation Sans", sans-serif;
+  line-height: 1.4;
+  /* ATS parsers read the text layer; rendered metrics only matter for humans. */
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ---- Header (name + contact) --------------------------------------------- */
+
+/* The name is the document's first H1. */
+h1 {
+  font-size: 1.9rem;
+  line-height: 1.1;
+  margin: 0 0 0.45rem;
+  letter-spacing: 0.01em;
+}
+
+/* The contact block immediately after the name. In the Markdown its lines
+ * (location/email/phone, then portfolio/github) are separated by single
+ * newlines, which HTML would otherwise collapse into one cramped run — keep
+ * them on their own lines with `pre-line` and give the block breathing room. */
+h1 + p {
+  margin: 0 0 0.6rem;
+  color: var(--muted);
+  font-size: 0.92rem;
+  line-height: 1.55;
+  white-space: pre-line;
+}
+
+h1 + p a {
+  color: var(--muted);
+  text-decoration: none;
+}
+
+/* ---- Section headings ---------------------------------------------------- */
+
+h2 {
+  font-size: 0.82rem;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--accent);
+  margin: 0.95rem 0 0.4rem;
+  padding-bottom: 0.12rem;
+  border-bottom: 1px solid var(--rule);
+}
+
+/* Entry titles (job titles, project names, degrees). */
+h3 {
+  font-size: 1rem;
+  margin: 0.6rem 0 0.05rem;
+  font-weight: 700;
+}
+
+/* The dimmed meta line under an H3 (employer location · dates). It is the
+ * paragraph immediately following the H3. */
+h3 + p {
+  margin: 0 0 0.25rem;
+  color: var(--muted);
+  font-size: 0.88rem;
+}
+
+/* ---- Body ---------------------------------------------------------------- */
+
+p {
+  margin: 0.35rem 0;
+  orphans: 3;
+  widows: 3;
+}
+
+ul {
+  margin: 0.25rem 0 0.5rem;
+  padding-left: 1.1rem;
+}
+
+li {
+  margin: 0.15rem 0;
+  /* Keep a bullet from splitting across pages where possible. */
+  page-break-inside: avoid;
+}
+
+strong {
+  font-weight: 700;
+}
+
+a {
+  color: var(--ink);
+}
+
+/* Avoid awkward page breaks right after a heading. */
+h2,
+h3 {
+  page-break-after: avoid;
+}
+
+</style>
+</head>
+<body>
+<h1>Joseph Karl Crisostomo</h1>
+<p>Full-Stack Engineer · Manila, PH (UTC+8) · <a href="mailto:joseph.dev.ph@gmail.com">joseph.dev.ph@gmail.com</a> · +63 960 4431 908
+Portfolio: <a href="https://kathulhur.github.io">https://kathulhur.github.io</a> · GitHub: <a href="https://github.com/kathulhur">https://github.com/kathulhur</a></p>
+<h2>Summary</h2>
+<p>Full-stack engineer who builds internal tools and data-heavy web apps that
+operations teams actually use. I work across Python/Django and React/TypeScript,
+design and optimize databases, containerize services with Docker, and back my
+code with automated testing. I ship iteratively — requirements, prototype,
+deploy, feedback — and communicate clearly with both technical and
+non-technical stakeholders.</p>
+<h2>Skills</h2>
+<ul>
+<li><strong>Languages:</strong> Python, JavaScript, TypeScript, HTML, CSS, Ruby</li>
+<li><strong>Backend / Web:</strong> Django, Node.js, Ruby on Rails, REST integrations,
+WebSocket/SSE</li>
+<li><strong>Frontend:</strong> React, Next.js, HTMX, Turbo, Leaflet</li>
+<li><strong>Databases:</strong> SQL, database design and query optimization, RDS,
+ElastiCache/Redis</li>
+<li><strong>DevOps / Infrastructure:</strong> Docker, AWS (EKS, CloudFormation, S3, CodeBuild,
+ECR, RDS, Amazon MQ), on-premise Linux (Ubuntu), automated build pipelines</li>
+<li><strong>Testing / Tooling:</strong> Unit testing, Playwright, Grafana K6, Git</li>
+<li><strong>Strengths:</strong> Adaptive (picks up new tools fast), technology-agnostic, strong
+cross-functional communicator</li>
+</ul>
+<h2>Experience</h2>
+<h3>Backend Developer — Department of Science and Technology, Advanced Science and Technology Institute (DOST-ASTI)</h3>
+<p>On-site · Feb 2024 – March 2026</p>
+<ul>
+<li>Built and maintained internal platform services in Python, deployed as
+containerized (Docker) applications on both an on-premise Linux server (Ubuntu)
+and on AWS.</li>
+<li>Initiated unit testing from 0 to ~90% code coverage, improving the
+maintainability and integrity of the system.</li>
+<li>Built and validated automated test workflows, including smoke and load testing
+with Grafana K6.</li>
+<li>Designed and tuned databases — performed query optimization through in-depth
+inspection and root-cause analysis; integrated RDS as the core database and
+ElastiCache (Redis) for caching.</li>
+<li>Built an automated build and deployment pipeline: source in S3, container
+builds in CodeBuild, images stored in ECR, infrastructure provisioned with AWS
+CloudFormation for fast, repeatable deployments.</li>
+<li>Orchestrated Docker containers with AWS Elastic Kubernetes Service (EKS) and
+integrated Amazon MQ as a message broker.</li>
+<li>Participated in code review and best-practice improvements across the team.</li>
+</ul>
+<h3>Web Developer (Intern) — Dashlabs.ai</h3>
+<p>Remote · Aug 2022 – Sept 2022</p>
+<ul>
+<li>Contributed to the maintenance of the platform&#39;s Patient Management Service.</li>
+<li>Handled customer queries across multiple channels (email, chat), supporting
+users directly.</li>
+</ul>
+<h2>Projects</h2>
+<h3>AI-as-a-Service Platform (DOST-ASTI)</h3>
+<p>Internal platform standardizing how AI models are developed, deployed, and
+served across institutes — including a model/dataset repository and a feature to
+expose hosted models. Cut AI-model integration time from ~2–3 months to days.
+Technologies: Python, Docker, AWS.</p>
+<h3>Kuryente Watch</h3>
+<p>Community web app that crowdsources near-real-time electricity grid status so
+citizens can see outages and advisories at a glance. Built a map-based dashboard
+(React, Leaflet) and onboarded barangay &quot;scouts&quot; to report local outages.
+Link: <a href="https://infanta.kuryentewatch.app">https://infanta.kuryentewatch.app</a></p>
+<h2>Education</h2>
+<h3>B.S. in Computer Science — Polytechnic University of the Philippines</h3>
+<p>2019 – 2023</p>
+
+</body>
+</html>
